@@ -40,7 +40,12 @@ Panel {
   // Several bar entries are allowed, so no shared IPC target.
   manageIpc: false
 
-  readonly property string cli: "omarchy-spotify-switch"
+  // The helpers ship in bin/ next to this file, so the widget works when the
+  // repo is installed with `omarchy plugin add` (which copies the repo into
+  // the plugin folder and never runs install.sh) and when ./install.sh put
+  // them there (it also keeps ~/.local/bin copies for the terminal).
+  readonly property string pluginDir: decodeURIComponent(String(Qt.resolvedUrl(".")).replace(/^file:\/\//, "")).replace(/\/$/, "")
+  readonly property string cli: pluginDir + "/bin/omarchy-spotify-switch"
   readonly property string cacheFile: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state"))
     + "/timon-spotify-switch/status.json"
   readonly property real refreshMinutes: Number(root.setting("refreshMinutes", 5))

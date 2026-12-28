@@ -47,7 +47,13 @@ fake '{"force":{"GET /v1/me/player/devices":[{"delay":1.5},{"delay":1.5}]}}'   #
 ln -s "$shell/Commons" "$tmp/qs/Commons"; cp -a "$shell/Ui" "$tmp/qs/Ui"
 cp "$root/tests/stubs/KeyboardPanel.qml" "$tmp/qs/Ui/KeyboardPanel.qml"
 cp "$here/shell.qml" "$tmp/qs/shell.qml"
-export SW_SRC=$root/plugin/timon.spotify-switch SW_SHOTS=${1:-$tmp}
+# The widget runs bin/ next to its own file: give it a copy of the plugin
+# folder as installed, with the login helper replaced by the stub.
+mkdir -p "$tmp/plugin/bin"
+cp "$root/manifest.json" "$root/SpotifySwitch.qml" "$root/Cycle.js" "$tmp/plugin/"
+cp "$root/bin/omarchy-spotify-switch" "$tmp/plugin/bin/"
+cp "$tmp/stub/omarchy-spotify-switch-login" "$tmp/plugin/bin/"
+export SW_SRC=$tmp/plugin SW_SHOTS=${1:-$tmp}
 mkdir -p "$SW_SHOTS"
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software setsid stdbuf -oL -eL timeout -s KILL 120 quickshell -p "$tmp/qs/shell.qml" >"$tmp/out" 2>&1 &
 qs=$!

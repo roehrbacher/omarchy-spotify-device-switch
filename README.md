@@ -221,6 +221,16 @@ device ids or tokens are logged.
 
 ## Install
 
+Or add it as an Omarchy plugin:
+`omarchy plugin add https://github.com/roehrbacher/omarchy-spotify-device-switch --enable`.
+That copies the repository into `~/.config/omarchy/plugins/timon.spotify-switch/`
+and does not run `install.sh`. The widget runs the helpers from `bin/` inside
+that folder, so this works too. Then continue with step 3 below; the config
+file is not created for you, so create `~/.config/timon-spotify-switch/config.json`
+yourself (mode 600). Remove it with `omarchy plugin remove timon.spotify-switch`.
+
+With the installer:
+
 1. `git clone https://github.com/roehrbacher/omarchy-spotify-device-switch ~/Work/omarchy-spotify-device-switch`
 2. `cd ~/Work/omarchy-spotify-device-switch && ./install.sh` (`--dry-run` lists the
    changes first; nothing is installed system-wide and nothing runs as root)
@@ -246,8 +256,8 @@ last update). Backups live in
 
 | Path | What |
 | --- | --- |
-| `plugin/timon.spotify-switch/` | the bar widget (`SpotifySwitch.qml`, `Cycle.js`, `manifest.json`) → `~/.config/omarchy/plugins/` |
-| `bin/omarchy-spotify-switch` | backend: `status`, `next [--from ID]`, `to ID`, `enable ID`, `disable ID`, `serve`, `cached`, `login`, `logout` → `~/.local/bin/` |
+| `manifest.json`, `SpotifySwitch.qml`, `Cycle.js` (repository root) | the bar widget → `~/.config/omarchy/plugins/timon.spotify-switch/` |
+| `bin/omarchy-spotify-switch` | backend: `status`, `next [--from ID]`, `to ID`, `enable ID`, `disable ID`, `serve`, `cached`, `login`, `logout` → `~/.local/bin/` and the plugin folder's `bin/` (the widget runs this copy) |
 | `bin/omarchy-spotify-switch-login` | the login helper |
 | `~/.config/timon-spotify-switch/config.json` | `client_id`, `order`, `disabled` (yours, never in git) |
 | `~/.local/state/timon-spotify-switch/token.json` | tokens: dir 700, file 600, written atomically |

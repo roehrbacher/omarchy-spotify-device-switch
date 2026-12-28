@@ -2,6 +2,13 @@
 
 Versions match `manifest.json` and `VERSION`; each commit subject starts with its version.
 
+## 0.3.2
+
+- `manifest.json`, `SpotifySwitch.qml` and `Cycle.js` moved to the repository
+  root, so the plugin passes the Omarchy plugin marketplace check and
+  `omarchy plugin add`. The widget now runs the helpers from `bin/` in its
+  own folder; `install.sh` puts them there as well as in `~/.local/bin/`.
+
 ## 0.3.1
 
 - Right-clicking the big icon in the popup heading shows a short joke in

@@ -31,7 +31,12 @@ put() { # put <src> <dest under $HOME> <mode>
   echo "installed ~/$2"
 }
 for f in bin/*; do put "$f" ".local/bin/${f#bin/}" 755; done
-for f in $(cd plugin && find "$ID" -type f); do put "plugin/$f" ".config/omarchy/plugins/$f" 644; done
+P=".config/omarchy/plugins/$ID"
+for f in manifest.json SpotifySwitch.qml Cycle.js; do put "$f" "$P/$f" 644; done
+# The widget runs the helpers from bin/ inside its own folder, so an install
+# with `omarchy plugin add` (whole repo copied, install.sh never run) and one
+# with this script both find them.
+for f in bin/*; do put "$f" "$P/$f" 755; done
 CFG="$HOME/.config/timon-spotify-switch/config.json"
 if [[ ! -e $CFG ]]; then
   if (( DRY )); then echo "would create ~/.config/timon-spotify-switch/config.json (empty client_id)"

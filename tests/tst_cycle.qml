@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../plugin/timon.spotify-switch/Cycle.js" as Cycle
+import "../Cycle.js" as Cycle
 
 // The widget's optimistic "next device" (Cycle.js) on the backend's
 // already-sorted list.
